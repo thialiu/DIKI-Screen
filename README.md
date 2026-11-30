@@ -1,7 +1,7 @@
 # DIKI-Screen
 
 ## Overview
-DIKI-Screen is a frozen HistGradientBoosting model for early prioritization of kidney-related pharmacovigilance signals from molecular structure. Scores are not clinical incidence estimates and do not establish causal nephrotoxicity. This repository contains final-model training, fixed holdout evaluation, and a quick prediction entry point. Other analyses and their results are documented in the paper and Supplementary Materials. It does not contain cross-validation or the 180-model comparison.
+DIKI-Screen is a HistGradientBoosting model for early prioritization of kidney-related pharmacovigilance signals from molecular structure.This repository contains final-model training, fixed holdout evaluation, and a quick prediction entry point. Other analyses and their results are documented in the paper and Supplementary Materials. 
 
 ## Dataset
 FAERS 2004–2024, 592 small molecules, 262 signal-positive and 330 stringently selected reference-negative labels, fixed 473/59/60 split, and 5,302 raw features.
@@ -17,4 +17,3 @@ python 2-Quick_Prediction/predict.py --smiles 'CCO' --drug ethanol --output one.
 ```
 The predictor uses the shared PaDEL/CDK feature function and reports `Drug`, `SMILES`, `DIKI_Score`, `Predicted_Class`, and `Error`. Supply the intended single small-molecule parent structure as a SMILES string; the feature generator does not perform the full historical cohort-curation procedure.
 
-**Reproducibility limitation:** The author-reported local feature comparison found agreement for all four fingerprint blocks across the 592 reference molecules, but two physicochemical descriptor values differed for one molecule (maximum absolute difference 1.0). Full equivalence of the pinned RDKit environment to the original feature-generation environment has not been established. The four archived FDA-drug examples match the historical reported scores; full-batch FDA52 prediction equivalence has not been verified. Newly generated features and predictions may therefore differ from historical results.
