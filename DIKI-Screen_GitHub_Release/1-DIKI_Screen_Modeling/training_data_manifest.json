@@ -1,9 +1,0 @@
-{
-  "n": 592,
-  "positive": 262,
-  "negative": 330,
-  "cohort_id_sha256": "0da1652cf3c71515bad7d69c9767c42cbbbf379e19e0bbb40eab05ddd4ab0eed",
-  "labels_sha256": "311be414116bce81daf5508a281f631aded843cd3c527aa36c119b128f35420b",
-  "feature_matrix_sha256": "895b86468d189a3a41a214e4107901c0bf0eb40209f0b0c6061bc26d4187f38e",
-  "metadata_sha256": "a26e15ef95cd0aefc40af781733067764a7d6646d237ff245b16faca40aa5244"
-}
