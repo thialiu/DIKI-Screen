@@ -1,19 +1,58 @@
 # DIKI-Screen
 
-## Overview
-DIKI-Screen is a HistGradientBoosting model for early prioritization of kidney-related pharmacovigilance signals from molecular structure.This repository contains final-model training, fixed holdout evaluation, and a quick prediction entry point. Other analyses and their results are documented in the paper and Supplementary Materials. 
+DIKI-Screen is a pharmacovigilance-informed computational toxicology framework for early renal safety assessment.
 
-## Dataset
-FAERS 2004–2024, 592 small molecules, 262 signal-positive and 330 stringently selected reference-negative labels, fixed 473/59/60 split, and 5,302 raw features.
+The model predicts potential drug-induced kidney injury (DIKI) signals from molecular structures.
 
-## Model Reproduction
-The final representation is Morgan ECFP4 (2048), RDKit MACCS (167), standard PaDEL/CDK Fingerprinter (1024), RDKit PatternFingerprint (2048), and 15 physicochemical descriptors. The recorded Python environment is Python 3.12.7. Install the package versions listed in `requirements.txt` and provide a working Java installation for PaDEL. Generate features with `python 1-DIKI_Screen_Modeling/Feature_generation.py --input 1-DIKI_Screen_Modeling/DIKI_dataset.csv --output features.csv`. Training and evaluation scripts read only repository CSV files. Run `python 1-DIKI_Screen_Modeling/Model_training.py --mode fixed --output fixed_model.joblib` or `--mode full --output full_model.joblib`. Run fixed holdout evaluation with `python 1-DIKI_Screen_Modeling/Model_evaluation.py --workflow holdout`. These workflows were not run during packaging. The distributed model was serialized using scikit-learn 1.9.0. The pinned environment in `requirements.txt` is a compatibility target, not a fully validated reconstruction of the original feature-generation environment. The original feature matrix is provided unchanged for training and holdout evaluation.
+## Installation
 
-## Quick Start
+Python 3.12.7 is recommended. Java is required for molecular fingerprint generation.
+
 ```bash
-python -m pip install -r requirements.txt
-python 2-Quick_Prediction/predict.py --input 2-Quick_Prediction/example_input.csv --output predictions.csv
-python 2-Quick_Prediction/predict.py --smiles 'CCO' --drug ethanol --output one.csv
+git clone https://github.com/thialiu/DIKI-Screen.git
+cd DIKI-Screen
+pip install -r requirements.txt
 ```
-The predictor uses the shared PaDEL/CDK feature function and reports `Drug`, `SMILES`, `DIKI_Score`, `Predicted_Class`, and `Error`. Supply the intended single small-molecule parent structure as a SMILES string; the feature generator does not perform the full historical cohort-curation procedure.
+
+## Quick prediction
+
+### Single compound
+
+```bash
+python 2-Quick_Prediction/predict.py \
+    --smiles "CCO" \
+    --drug ethanol \
+    --output prediction.csv
+```
+
+### Multiple compounds
+
+Prepare a CSV file containing `Drug` and `SMILES` columns.
+
+```bash
+python 2-Quick_Prediction/predict.py \
+    --input 2-Quick_Prediction/example_input.csv \
+    --output predictions.csv
+```
+
+Example input and output files are available in the `2-Quick_Prediction` directory.
+
+### Output
+
+| Column | Description |
+|---|---|
+| Drug | Compound name |
+| SMILES | Molecular structure |
+| DIKI_Score | Prediction score (0–1) |
+| Predicted_Class | 1: signal-positive; 0: signal-negative |
+| Error | Prediction error, if any |
+
+The classification threshold is 0.5. Prediction scores are intended for drug-level safety screening and should not be interpreted as clinical probabilities of kidney injury.
+
+## Repository contents
+
+- `1-DIKI_Screen_Modeling/`: Dataset, molecular features, model files and associated scripts.
+- `2-Quick_Prediction/`: Prediction script and example files.
+- `requirements.txt`: Python dependencies.
+
 
